@@ -1,0 +1,1538 @@
+<html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>巩嘉 - 影视后期包装作品集</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1A1A1A',
+                        accent: '#FFD945',
+                        dark: 'rgba(30, 30, 30, 0.9)',
+                        'dark-gray': 'rgba(40, 40, 40, 0.9)',
+                        'light-gray': '#3A3A3A',
+                    },
+                    fontFamily: { inter: ['Inter', 'sans-serif'] },
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto { content-visibility: auto; }
+            .section-fade { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+            .section-visible { opacity: 1; transform: translateY(0); }
+            .grid-bg { 
+                position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 0;
+                background-image: linear-gradient(rgba(255, 217, 69, 0.05) 1px, transparent 1px),
+                                linear-gradient(90deg, rgba(255, 217, 69, 0.05) 1px, transparent 1px);
+                background-size: 7px 7px;
+            }
+            .project-card-hover { transition: all 0.3s ease; }
+            .project-card-hover:hover { transform: translateY(-5px); }
+            .editable-text:hover { outline: 2px dashed rgba(255, 217, 69, 0.5); }
+            .details-content { max-height: 0; overflow: hidden; transition: max-height 0.5s ease; }
+            .details-expanded .details-content { max-height: 500px; }
+        }
+    </style>
+</head>
+<body class="font-inter bg-primary text-white overflow-x-hidden">
+    <!-- 菠萝黄网格背景 -->
+    <div class="grid-bg"></div>
+
+    <!-- 导航栏 -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-500 py-4 bg-dark/50 backdrop-blur-sm">
+        <div class="container mx-auto px-4 md:px-8 flex justify-between items-center">
+            <!-- 桌面导航 -->
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="nav-link relative py-2 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-accent after:transition-all hover:after:w-full">首页</a>
+                <a href="#resume" class="nav-link relative py-2 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-accent after:transition-all hover:after:w-full">简历</a>
+                <a href="#projects" class="nav-link relative py-2 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-accent after:transition-all hover:after:w-full">项目展示</a>
+                <a href="#contact" class="nav-link relative py-2 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-accent after:transition-all hover:after:w-full">联系</a>
+            </div>
+            
+            <!-- 登录按钮 -->
+            <div class="hidden md:block">
+                <button id="login-btn" class="px-6 py-2 bg-accent text-primary font-medium rounded-full hover:bg-accent/90 transition-all">
+                    登录
+                </button>
+            </div>
+            
+            <!-- 移动端菜单按钮 -->
+            <button id="menu-toggle" class="md:hidden text-2xl text-white focus:outline-none">
+                <i class="fa fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- 移动端导航菜单 -->
+        <div id="mobile-menu" class="md:hidden hidden bg-dark-gray absolute w-full mt-4 py-4 px-4 shadow-lg">
+            <div class="flex flex-col space-y-4">
+                <a href="#home" class="py-2 border-b border-light-gray">首页</a>
+                <a href="#resume" class="py-2 border-b border-light-gray">简历</a>
+                <a href="#projects" class="py-2 border-b border-light-gray">项目展示</a>
+                <a href="#contact" class="py-2 border-b border-light-gray">联系</a>
+                <button id="mobile-login-btn" class="py-2 text-accent text-left">登录</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 首页 -->
+    <section id="home" class="min-h-screen flex items-center relative pt-20">
+        <div class="absolute inset-0 bg-gradient-to-b from-primary/80 via-dark/80 to-primary/80 z-0"></div>
+        
+        <div class="container mx-auto px-4 py-16 relative z-10">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="order-2 md:order-1">
+                    <h4 class="text-accent mb-4 tracking-wider editable-text" data-id="home-subtitle">你好，我是</h4>
+                    <h1 class="text-[clamp(2.5rem,6vw,4.5rem)] font-bold leading-tight mb-6">
+                        <span class="editable-text" data-id="home-name">巩嘉</span><br>
+                        <span class="text-accent editable-text" data-id="home-title">影视后期包装师</span>
+                    </h1>
+                    <p class="text-gray-300 text-lg mb-8 max-w-lg editable-text" data-id="home-description">
+                        专注于影视片头尾设计、剧中包装、预告片制作及各类动态视觉效果创作，拥有丰富的行业经验。
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#projects" class="px-8 py-3 bg-accent text-primary font-semibold rounded-md hover:bg-accent/90 transition-all transform hover:-translate-y-1 shadow-lg shadow-accent/20">
+                            查看作品
+                        </a>
+                        <a href="#contact" class="px-8 py-3 bg-transparent border border-accent text-accent font-semibold rounded-md hover:bg-accent/10 transition-all transform hover:-translate-y-1">
+                            联系我
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="order-1 md:order-2 flex justify-center">
+                    <div class="relative">
+                        <div class="w-64 h-64 md:w-80 md:h-80 rounded-full border-4 border-accent/30 overflow-hidden shadow-xl shadow-accent/10">
+                            <img id="profile-image" src="https://picsum.photos/id/1076/600/600" alt="个人照片" class="w-full h-full object-cover">
+                            <!-- 编辑头像按钮，默认隐藏，登录后显示 -->
+                            <div id="edit-profile-btn" class="absolute inset-0 bg-primary/50 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity cursor-pointer hidden">
+                                <i class="fa fa-camera text-2xl text-white"></i>
+                            </div>
+                        </div>
+                        <div class="absolute -bottom-6 -right-6 bg-dark-gray p-4 rounded-lg border border-light-gray shadow-lg">
+                            <div class="flex items-center gap-3">
+                                <div class="text-2xl text-accent"><i class="fa fa-film"></i></div>
+                                <div>
+                                    <p class="text-sm text-gray-400">3年+</p>
+                                    <p class="font-medium editable-text" data-id="experience-text">包装经验</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="absolute bottom-12 left-1/2 transform -translate-x-1/2 animate-bounce">
+                <a href="#resume" class="text-gray-400 hover:text-accent">
+                    <i class="fa fa-chevron-down"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 个人简历部分 -->
+    <section id="resume" class="py-24 bg-dark relative section-fade">
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold mb-4 editable-text" data-id="resume-title">专业背景</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto editable-text" data-id="resume-subtitle">了解我的工作经历和专业成长历程。</p>
+                <div class="w-20 h-1 bg-accent mx-auto mt-6"></div>
+            </div>
+            
+            <!-- 工作经历 -->
+            <div class="space-y-12">
+                <div>
+                    <h3 class="text-2xl font-bold mb-8 flex items-center">
+                        <span class="text-accent mr-2"><i class="fa fa-briefcase"></i></span>
+                        <span class="editable-text" data-id="work-experience-title">工作经历</span>
+                    </h3>
+                    
+                    <div class="space-y-8">
+                        <!-- 工作经历1 -->
+                        <div class="bg-dark-gray p-6 rounded-xl hover:shadow-lg hover:shadow-accent/5 transition-all">
+                            <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-4">
+                                <div>
+                                    <h4 class="text-xl font-semibold editable-text" data-id="job1-title">资深影视包装师</h4>
+                                    <p class="text-accent editable-text" data-id="job1-company">星光影视制作公司</p>
+                                </div>
+                                <div class="mt-2 md:mt-0 bg-light-gray px-4 py-1 rounded-full text-sm editable-text" data-id="job1-period">
+                                    2020年 - 至今
+                                </div>
+                            </div>
+                            
+                            <p class="text-gray-300 mb-4 editable-text" data-id="job1-description">
+                                负责各类影视项目的片头片尾设计与制作，包括电视剧、纪录片和综艺节目的视觉包装，制定包装风格指南。
+                            </p>
+                            
+                            <ul class="text-gray-400 space-y-2">
+                                <li class="flex items-start">
+                                    <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                                    <span class="editable-text" data-id="job1-point1">主导30+影视项目的后期包装工作，包括热门综艺节目《星光大道》《极限挑战》等</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                                    <span class="editable-text" data-id="job1-point2">设计并实现5个热门综艺节目的视觉风格，建立包装规范</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                                    <span class="editable-text" data-id="job1-point3">优化工作流程，提高团队效率30%，培训5名新人包装师</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <!-- 工作经历2 -->
+                        <div class="bg-dark-gray p-6 rounded-xl hover:shadow-lg hover:shadow-accent/5 transition-all">
+                            <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-4">
+                                <div>
+                                    <h4 class="text-xl font-semibold editable-text" data-id="job2-title">影视包装设计师</h4>
+                                    <p class="text-accent editable-text" data-id="job2-company">光影数字工作室</p>
+                                </div>
+                                <div class="mt-2 md:mt-0 bg-light-gray px-4 py-1 rounded-full text-sm editable-text" data-id="job2-period">
+                                    2018年 - 2020年
+                                </div>
+                            </div>
+                            
+                            <p class="text-gray-300 mb-4 editable-text" data-id="job2-description">
+                                参与影视项目的包装设计，制作片头片尾动画、字幕条和信息图表，协助制定视觉风格。
+                            </p>
+                            
+                            <ul class="text-gray-400 space-y-2">
+                                <li class="flex items-start">
+                                    <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                                    <span class="editable-text" data-id="job2-point1">参与20+影视项目的包装设计与制作，包括电视剧《都市风云》等</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                                    <span class="editable-text" data-id="job2-point2">制作动态字幕条和转场动画，设计信息图表</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                                    <span class="editable-text" data-id="job2-point3">协助客户确定视觉风格和色彩方案，提供创意建议</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <!-- 新增工作经历3 -->
+                        <div class="bg-dark-gray p-6 rounded-xl hover:shadow-lg hover:shadow-accent/5 transition-all">
+                            <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-4">
+                                <div>
+                                    <h4 class="text-xl font-semibold editable-text" data-id="job3-title">动态图形设计师</h4>
+                                    <p class="text-accent editable-text" data-id="job3-company">创意视觉工作室</p>
+                                </div>
+                                <div class="mt-2 md:mt-0 bg-light-gray px-4 py-1 rounded-full text-sm editable-text" data-id="job3-period">
+                                    2016年 - 2018年
+                                </div>
+                            </div>
+                            
+                            <p class="text-gray-300 mb-4 editable-text" data-id="job3-description">
+                                专注于动态图形设计，为广告和宣传片制作动态元素，开发品牌视觉识别系统的动态版本。
+                            </p>
+                            
+                            <ul class="text-gray-400 space-y-2">
+                                <li class="flex items-start">
+                                    <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                                    <span class="editable-text" data-id="job3-point1">为15+品牌客户设计动态LOGO和品牌动画，提升品牌识别度</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                                    <span class="editable-text" data-id="job3-point2">开发高效的动态图形模板库，减少30%的重复工作</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                                    <span class="editable-text" data-id="job3-point3">与创意团队紧密合作，将静态设计转化为动态视觉效果</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <!-- 新增工作经历4 -->
+                        <div class="bg-dark-gray p-6 rounded-xl hover:shadow-lg hover:shadow-accent/5 transition-all">
+                            <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-4">
+                                <div>
+                                    <h4 class="text-xl font-semibold editable-text" data-id="job4-title">影视后期实习生</h4>
+                                    <p class="text-accent editable-text" data-id="job4-company">华星影视制作公司</p>
+                                </div>
+                                <div class="mt-2 md:mt-0 bg-light-gray px-4 py-1 rounded-full text-sm editable-text" data-id="job4-period">
+                                    2015年 - 2016年
+                                </div>
+                            </div>
+                            
+                            <p class="text-gray-300 mb-4 editable-text" data-id="job4-description">
+                                参与影视后期制作流程，协助完成剪辑、调色和简单的特效制作，学习行业标准工作流程。
+                            </p>
+                            
+                            <ul class="text-gray-400 space-y-2">
+                                <li class="flex items-start">
+                                    <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                                    <span class="editable-text" data-id="job4-point1">协助完成5部短片和2部纪录片的后期制作工作</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                                    <span class="editable-text" data-id="job4-point2">整理和管理素材库，优化素材检索效率</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-check text-accent mt-1 mr-2"></i>
+                                    <span class="editable-text" data-id="job4-point3">学习并应用专业调色技巧，提升画面视觉效果</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 教育背景 -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-8 flex items-center">
+                        <span class="text-accent mr-2"><i class="fa fa-graduation-cap"></i></span>
+                        <span class="editable-text" data-id="education-title">教育背景</span>
+                    </h3>
+                    
+                    <div class="bg-dark-gray p-6 rounded-xl hover:shadow-lg hover:shadow-accent/5 transition-all">
+                        <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-4">
+                            <div>
+                                <h4 class="text-xl font-semibold editable-text" data-id="edu1-title">数字媒体艺术硕士</h4>
+                                <p class="text-accent editable-text" data-id="edu1-school">北京电影学院</p>
+                            </div>
+                            <div class="mt-2 md:mt-0 bg-light-gray px-4 py-1 rounded-full text-sm editable-text" data-id="edu1-period">
+                                2015年 - 2017年
+                            </div>
+                        </div>
+                        
+                        <p class="text-gray-300 editable-text" data-id="edu1-description">
+                            专注于影视后期制作和视觉特效研究，参与多个校园影视项目的制作，获得优秀毕业生称号。主修课程包括动态图形设计、影视包装、视觉特效等。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 项目展示部分 -->
+    <section id="projects" class="py-24 bg-primary/90 relative section-fade">
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold mb-4 editable-text" data-id="projects-title">项目展示</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto editable-text" data-id="projects-subtitle">展示我的影视后期包装作品，包括片头尾设计、剧中包装、预告片制作等多个类别。</p>
+                <div class="w-20 h-1 bg-accent mx-auto mt-6"></div>
+            </div>
+            
+            <!-- 项目分类标签和添加按钮 -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <div class="flex flex-col items-center">
+                    <button class="project-filter px-6 py-2 bg-accent text-primary font-medium rounded-full" data-filter="all">全部作品</button>
+                    <button class="add-project-btn mt-2 px-4 py-1 bg-dark-gray text-accent text-sm rounded-full hidden" data-category="all">
+                        <i class="fa fa-plus mr-1"></i> 添加项目
+                    </button>
+                </div>
+                <div class="flex flex-col items-center">
+                    <button class="project-filter px-6 py-2 bg-dark-gray text-white font-medium rounded-full hover:bg-accent/20 transition-all" data-filter="titles">片头尾包装</button>
+                    <button class="add-project-btn mt-2 px-4 py-1 bg-dark-gray text-accent text-sm rounded-full hidden" data-category="titles">
+                        <i class="fa fa-plus mr-1"></i> 添加项目
+                    </button>
+                </div>
+                <div class="flex flex-col items-center">
+                    <button class="project-filter px-6 py-2 bg-dark-gray text-white font-medium rounded-full hover:bg-accent/20 transition-all" data-filter="in-show">剧中包装</button>
+                    <button class="add-project-btn mt-2 px-4 py-1 bg-dark-gray text-accent text-sm rounded-full hidden" data-category="in-show">
+                        <i class="fa fa-plus mr-1"></i> 添加项目
+                    </button>
+                </div>
+                <div class="flex flex-col items-center">
+                    <button class="project-filter px-6 py-2 bg-dark-gray text-white font-medium rounded-full hover:bg-accent/20 transition-all" data-filter="trailers">预告片包装</button>
+                    <button class="add-project-btn mt-2 px-4 py-1 bg-dark-gray text-accent text-sm rounded-full hidden" data-category="trailers">
+                        <i class="fa fa-plus mr-1"></i> 添加项目
+                    </button>
+                </div>
+                <div class="flex flex-col items-center">
+                    <button class="project-filter px-6 py-2 bg-dark-gray text-white font-medium rounded-full hover:bg-accent/20 transition-all" data-filter="other">其他作品</button>
+                    <button class="add-project-btn mt-2 px-4 py-1 bg-dark-gray text-accent text-sm rounded-full hidden" data-category="other">
+                        <i class="fa fa-plus mr-1"></i> 添加项目
+                    </button>
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-container">
+                <!-- 项目将通过JavaScript动态显示 -->
+            </div>
+            
+            <!-- 加载更多按钮 -->
+            <div class="text-center mt-12" id="load-more-container">
+                <button id="load-more-btn" class="px-8 py-3 bg-dark-gray text-white font-medium rounded-md hover:bg-accent hover:text-primary transition-all transform hover:-translate-y-1">
+                    加载更多 <i class="fa fa-chevron-down ml-2"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系部分 -->
+    <section id="contact" class="py-24 bg-dark relative section-fade">
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold mb-4 editable-text" data-id="contact-title">联系我</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto editable-text" data-id="contact-subtitle">有任何合作意向或项目咨询，请随时与我联系，我会尽快回复您。</p>
+                <div class="w-20 h-1 bg-accent mx-auto mt-6"></div>
+            </div>
+            
+            <!-- 横向排版的联系方式 -->
+            <div class="flex flex-col md:flex-row justify-center gap-8 md:gap-16 max-w-4xl mx-auto">
+                <div class="flex flex-col items-center text-center">
+                    <div class="w-16 h-16 rounded-full bg-accent/20 flex items-center justify-center text-accent mb-4">
+                        <i class="fa fa-map-marker text-2xl"></i>
+                    </div>
+                    <h4 class="font-semibold mb-2 editable-text" data-id="contact-address-title">工作地址</h4>
+                    <p class="text-gray-400 editable-text" data-id="contact-address">北京市朝阳区影视产业园B座501室</p>
+                </div>
+                
+                <div class="flex flex-col items-center text-center">
+                    <div class="w-16 h-16 rounded-full bg-accent/20 flex items-center justify-center text-accent mb-4">
+                        <i class="fa fa-envelope text-2xl"></i>
+                    </div>
+                    <h4 class="font-semibold mb-2 editable-text" data-id="contact-email-title">电子邮箱</h4>
+                    <p class="text-accent editable-text" data-id="contact-email">gongjia@filmstudio.com</p>
+                </div>
+                
+                <div class="flex flex-col items-center text-center">
+                    <div class="w-16 h-16 rounded-full bg-accent/20 flex items-center justify-center text-accent mb-4">
+                        <i class="fa fa-phone text-2xl"></i>
+                    </div>
+                    <h4 class="font-semibold mb-2 editable-text" data-id="contact-phone-title">联系电话</h4>
+                    <p class="text-gray-400 editable-text" data-id="contact-phone">+86 138 1234 5678</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="py-12 bg-primary/90 border-t border-light-gray relative z-10">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <p class="text-gray-400 editable-text" data-id="footer-text">巩嘉 - 影视后期包装作品展示</p>
+                </div>
+                
+                <div class="text-gray-400 text-sm editable-text" data-id="copyright-text">
+                    © 2023 个人作品集. 保留所有权利.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 w-12 h-12 rounded-full bg-accent text-primary flex items-center justify-center text-xl opacity-0 invisible transition-all z-50">
+        <i class="fa fa-chevron-up"></i>
+    </button>
+
+    <!-- 模态框共用结构 -->
+    <div id="video-modal" class="fixed inset-0 z-50 flex items-center justify-center hidden">
+        <div class="absolute inset-0 bg-primary/80 backdrop-blur-sm modal-backdrop"></div>
+        <div class="relative bg-dark-gray rounded-xl max-w-4xl w-full mx-4 overflow-hidden shadow-2xl">
+            <button class="absolute top-4 right-4 w-10 h-10 rounded-full bg-primary/50 flex items-center justify-center text-white z-10 hover:bg-accent hover:text-primary transition-all close-modal" data-modal="video-modal">
+                <i class="fa fa-times"></i>
+            </button>
+            <div class="aspect-video">
+                <video id="project-video" class="w-full h-full object-contain" controls="">
+                    您的浏览器不支持视频播放
+                </video>
+            </div>
+        </div>
+    </div>
+
+    <div id="login-modal" class="fixed inset-0 z-50 flex items-center justify-center hidden">
+        <div class="absolute inset-0 bg-primary/80 backdrop-blur-sm modal-backdrop"></div>
+        <div class="relative bg-dark-gray rounded-xl max-w-md w-full mx-4 overflow-hidden shadow-2xl p-8">
+            <button class="absolute top-4 right-4 w-10 h-10 rounded-full bg-primary/50 flex items-center justify-center text-white z-10 hover:bg-accent hover:text-primary transition-all close-modal" data-modal="login-modal">
+                <i class="fa fa-times"></i>
+            </button>
+            <h3 class="text-2xl font-bold mb-6 text-center">登录</h3>
+            <p class="text-gray-400 mb-6 text-center">请输入密码以登录管理界面</p>
+            
+            <div class="mb-6">
+                <label for="login-password" class="block text-gray-300 mb-2">密码</label>
+                <input type="password" id="login-password" class="w-full bg-light-gray border border-gray-600 rounded-md px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors" placeholder="请输入密码">
+                <p id="login-error" class="text-red-500 text-sm mt-2 hidden">密码错误，请重试</p>
+            </div>
+            
+            <button id="submit-login" class="w-full py-3 bg-accent text-primary font-semibold rounded-md hover:bg-accent/90 transition-all">
+                登录
+            </button>
+        </div>
+    </div>
+
+    <div id="upload-modal" class="fixed inset-0 z-50 flex items-center justify-center hidden">
+        <div class="absolute inset-0 bg-primary/80 backdrop-blur-sm modal-backdrop"></div>
+        <div class="relative bg-dark-gray rounded-xl max-w-2xl w-full mx-4 overflow-hidden shadow-2xl p-8">
+            <button class="absolute top-4 right-4 w-10 h-10 rounded-full bg-primary/50 flex items-center justify-center text-white z-10 hover:bg-accent hover:text-primary transition-all close-modal" data-modal="upload-modal">
+                <i class="fa fa-times"></i>
+            </button>
+            <h3 class="text-2xl font-bold mb-6 text-center" id="upload-modal-title">上传新内容</h3>
+            
+            <div class="mb-6">
+                <label for="file-upload" class="block text-gray-300 mb-4">选择文件（图片或视频）</label>
+                <div class="border-2 border-dashed border-light-gray rounded-lg p-8 text-center">
+                    <input type="file" id="file-upload" accept="image/*,video/*" class="hidden">
+                    <label for="file-upload" class="cursor-pointer">
+                        <i class="fa fa-cloud-upload text-4xl text-accent mb-4"></i>
+                        <p class="text-gray-300">点击或拖拽文件到此处上传</p>
+                        <p class="text-gray-500 text-sm mt-2">支持 JPG, PNG, MP4, MOV 格式</p>
+                    </label>
+                </div>
+                <div id="file-preview" class="mt-4 hidden">
+                    <img id="preview-image" src="" alt="图片预览" class="max-w-full max-h-64 mx-auto hidden">
+                    <video id="preview-video" class="max-w-full max-h-64 mx-auto hidden" controls=""></video>
+                    <canvas id="video-thumbnail" class="hidden"></canvas>
+                </div>
+            </div>
+            
+            <div id="project-edit-form" class="hidden mb-6">
+                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label for="edit-project-title" class="block text-gray-300 mb-2">项目标题</label>
+                        <input type="text" id="edit-project-title" class="w-full bg-light-gray border border-gray-600 rounded-md px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors" placeholder="输入项目标题">
+                    </div>
+                    
+                    <div>
+                        <label for="edit-project-category" class="block text-gray-300 mb-2">项目类别</label>
+                        <select id="edit-project-category" class="w-full bg-light-gray border border-gray-600 rounded-md px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors">
+                            <option value="titles">片头尾包装</option>
+                            <option value="in-show">剧中包装</option>
+                            <option value="trailers">预告片包装</option>
+                            <option value="other">其他作品</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="mb-6">
+                    <label for="edit-project-description" class="block text-gray-300 mb-2">项目描述</label>
+                    <textarea id="edit-project-description" rows="3" class="w-full bg-light-gray border border-gray-600 rounded-md px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors" placeholder="输入项目描述"></textarea>
+                </div>
+                
+                <div class="mb-6">
+                    <label for="edit-project-tags" class="block text-gray-300 mb-2">标签（用逗号分隔）</label>
+                    <input type="text" id="edit-project-tags" class="w-full bg-light-gray border border-gray-600 rounded-md px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors" placeholder="例如：动态图形,品牌融合">
+                </div>
+                
+                <div class="mb-6">
+                    <label for="edit-project-details" class="block text-gray-300 mb-2">详细说明</label>
+                    <textarea id="edit-project-details" rows="4" class="w-full bg-light-gray border border-gray-600 rounded-md px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors" placeholder="输入项目详细说明"></textarea>
+                </div>
+            </div>
+            
+            <button id="confirm-upload" class="w-full py-3 bg-accent text-primary font-semibold rounded-md hover:bg-accent/90 transition-all">
+                确认上传
+            </button>
+        </div>
+    </div>
+
+    <div id="text-edit-modal" class="fixed inset-0 z-50 flex items-center justify-center hidden">
+        <div class="absolute inset-0 bg-primary/80 backdrop-blur-sm modal-backdrop"></div>
+        <div class="relative bg-dark-gray rounded-xl max-w-2xl w-full mx-4 overflow-hidden shadow-2xl p-8">
+            <button class="absolute top-4 right-4 w-10 h-10 rounded-full bg-primary/50 flex items-center justify-center text-white z-10 hover:bg-accent hover:text-primary transition-all close-modal" data-modal="text-edit-modal">
+                <i class="fa fa-times"></i>
+            </button>
+            <h3 class="text-2xl font-bold mb-6 text-center">编辑文本</h3>
+            
+            <div class="mb-6">
+                <textarea id="edit-text-content" rows="6" class="w-full bg-light-gray border border-gray-600 rounded-md px-4 py-3 text-white focus:outline-none focus:border-accent transition-colors" placeholder="输入文本内容"></textarea>
+                <input type="hidden" id="edit-text-id">
+            </div>
+            
+            <button id="confirm-text-edit" class="w-full py-3 bg-accent text-primary font-semibold rounded-md hover:bg-accent/90 transition-all">
+                保存修改
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // 项目数据
+        let projects = [
+            {
+                id: 1, 
+                type: 'image', 
+                title: "《星光舞台》综艺片头设计", 
+                description: "为音乐竞技类综艺设计的动态片头", 
+                tags: ["动态LOGO", "粒子效果"], 
+                category: "titles", 
+                imageId: 1025, 
+                videoUrl: "https://storage.googleapis.com/web-dev-assets/video-and-source-tags/chrome.mp4",
+                details: "本项目为一档大型音乐竞技类综艺节目设计了完整的片头包装系统，包括动态LOGO演绎、节目概念视觉化和转场动画。设计风格采用了活力四射的色彩搭配和流畅的粒子动画，完美展现了节目的音乐竞技特性。制作周期为3周，使用了After Effects、Cinema 4D和Premiere Pro等软件完成。"
+            },
+            {
+                id: 2, 
+                type: 'image', 
+                title: "《都市迷情》电视剧片头", 
+                description: "为都市情感剧设计的片头", 
+                tags: ["剪影动画", "情感表达"], 
+                category: "titles", 
+                imageId: 1035, 
+                videoUrl: "https://storage.googleapis.com/web-dev-assets/video-and-source-tags/flower.mp4",
+                details: "为都市情感剧《都市迷情》设计的片头采用了剪影动画的形式，通过城市夜景与人物剪影的结合，展现了现代都市中复杂的人际关系和情感纠葛。色彩上以深蓝和紫色为主调，营造出神秘而浪漫的氛围。整个片头长度为45秒，包含了6个主要场景的转换，使用After Effects和Photoshop完成制作。"
+            },
+            {
+                id: 3, 
+                type: 'image', 
+                title: "《自然奇观》纪录片片头", 
+                description: "为自然纪录片设计的片头", 
+                tags: ["地图动画", "自然元素"], 
+                category: "titles", 
+                imageId: 1045, 
+                videoUrl: "https://storage.googleapis.com/web-dev-assets/video-and-source-tags/tree.mp4",
+                details: "这部自然纪录片的片头设计旨在展现地球的自然奇观和生物多样性。设计中融入了动态地图元素，展示了各个自然奇观的地理位置，并通过精美的自然元素动画（如流动的水、飘动的云）连接不同场景。色调上采用了自然的绿色和蓝色，呈现出和谐的视觉效果。制作过程中使用了大量实拍素材与动画元素的结合，总制作时间为2周。"
+            },
+            {
+                id: 4, 
+                type: 'video', 
+                title: "《名人面对面》访谈片头", 
+                description: "为访谈节目设计的简约风格片头", 
+                tags: ["简约风格", "人物剪影"], 
+                category: "titles", 
+                videoUrl: "https://storage.googleapis.com/web-dev-assets/video-and-source-tags/chrome.mp4", 
+                thumbnailUrl: "https://picsum.photos/id/1055/800/450",
+                details: "《名人面对面》是一档高端访谈节目，其片头设计采用了简约而不失格调的风格。设计中使用了主持人与嘉宾的剪影形象，配合柔和的光线变化，营造出亲切而专业的氛围。背景音乐与视觉节奏完美同步，整个片头长度为30秒，给观众带来舒适的视觉体验。制作工具包括After Effects和Audition。"
+            },
+            {
+                id: 5, 
+                type: 'image', 
+                title: "《全球新闻》节目片头", 
+                description: "为国际新闻节目设计的片头", 
+                tags: ["3D地球", "信息图表"], 
+                category: "titles", 
+                imageId: 1065, 
+                videoUrl: "https://storage.googleapis.com/web-dev-assets/video-and-source-tags/flower.mp4",
+                details: "《全球新闻》片头设计以3D地球模型为核心元素，通过地球的旋转展示全球新闻的国际性。设计中融入了动态信息图表元素，展示主要新闻分类和地区分布。色调上采用了蓝色和红色的组合，传达新闻的权威性和时效性。整个片头长度为25秒，使用Cinema 4D制作3D元素，After Effects进行合成。"
+            },
+            {
+                id: 6, 
+                type: 'video', 
+                title: "《科学探索》纪实节目信息包装", 
+                description: "为科学纪实节目设计的全套剧中包装系统", 
+                tags: ["信息图表", "字幕设计"], 
+                category: "in-show", 
+                videoUrl: "https://storage.googleapis.com/web-dev-assets/video-and-source-tags/flower.mp4", 
+                thumbnailUrl: "https://picsum.photos/id/1065/800/450",
+                details: "为本科学纪实节目设计了完整的信息包装系统，包括开场片头、转场动画、字幕条、信息图表和片尾。设计风格注重科学性和可读性，使用了简洁的线条和清晰的排版，确保复杂的科学概念能够被观众轻松理解。信息图表采用了动态展示方式，使数据更加生动直观。整个包装系统在保持统一性的同时，为不同类型的内容设计了相应的视觉变化。"
+            },
+            {
+                id: 7, 
+                type: 'image', 
+                title: "《欢乐喜剧人》喜剧节目标题包装", 
+                description: "为喜剧综艺节目设计的幽默风格包装", 
+                tags: ["幽默风格", "嘉宾介绍"], 
+                category: "in-show", 
+                imageId: 190, 
+                videoUrl: "https://storage.googleapis.com/web-dev-assets/video-and-source-tags/tree.mp4",
+                details: "《欢乐喜剧人》是一档热门喜剧综艺节目，其标题包装设计采用了活泼、夸张的风格，配合明亮的色彩和有趣的动画效果，完美契合节目的喜剧定位。设计内容包括嘉宾介绍卡、评分显示、喜剧效果提示等多种元素。每个元素都融入了幽默的细节，如夸张的表情图标、滑稽的动画效果等，为节目增添了更多欢乐气氛。"
+            },
+            {
+                id: 8, 
+                type: 'video', 
+                title: "《城市迷踪》电影预告片包装", 
+                description: "为悬疑电影设计的预告片包装", 
+                tags: ["剪辑节奏", "标题设计"], 
+                category: "trailers", 
+                videoUrl: "https://storage.googleapis.com/web-dev-assets/video-and-source-tags/tree.mp4", 
+                thumbnailUrl: "https://picsum.photos/id/1075/800/450",
+                details: "《城市迷踪》是一部悬疑题材电影，其预告片包装设计注重营造紧张、神秘的氛围。通过快速剪辑和强烈的视觉对比，配合精心设计的标题动画，成功地展现了电影的悬疑元素和紧张节奏。色调上以暗色系为主，偶尔穿插高对比度的亮色，增强视觉冲击力。标题设计采用了破碎、模糊的效果，呼应电影的悬疑主题。整个预告片长度为90秒，制作周期为1周。"
+            },
+            {
+                id: 9, 
+                type: 'image', 
+                title: "《爱情故事》电视剧预告片", 
+                description: "为浪漫爱情剧设计的预告片包装", 
+                tags: ["情感表达", "剧情剪辑"], 
+                category: "trailers", 
+                imageId: 58, 
+                videoUrl: "https://storage.googleapis.com/web-dev-assets/video-and-source-tags/chrome.mp4",
+                details: "这部浪漫爱情剧的预告片包装采用了柔和的色调和流畅的动画效果，完美展现了剧中的爱情氛围。设计中使用了大量的闪回效果和情感特写镜头，配合浪漫的背景音乐，让观众能够感受到剧中人物的情感变化。标题设计采用了优雅的字体和柔和的光影效果，增强了浪漫氛围。整个预告片长度为60秒，通过精心的剪辑和包装，成功地展现了电视剧的核心情感线。"
+            },
+            {
+                id: 10, 
+                type: 'video', 
+                title: "国际电影节开场视频", 
+                description: "为国际电影节设计的开场视频", 
+                tags: ["动态图形", "品牌融合"], 
+                category: "other", 
+                videoUrl: "https://storage.googleapis.com/web-dev-assets/video-and-source-tags/chrome.mp4", 
+                thumbnailUrl: "https://picsum.photos/id/1085/800/450",
+                details: "为本届国际电影节设计的开场视频融合了电影元素和举办地的文化特色，通过动态图形的方式展现了电影艺术的魅力和多样性。视频中包含了经典电影场景的重构、电影元素的抽象化表现以及电影节标志的动态演绎。音乐采用了交响乐乐章，与视觉元素完美同步，营造出庄重而又充满艺术气息的氛围。整个视频长度为2分钟，在电影节开幕式上播放，获得了广泛好评。"
+            }
+        ];
+
+        // 状态变量
+        let currentFilter = 'all';
+        let itemsPerPage = 3;
+        let itemsPerLoad = 6;
+        let currentPage = 1;
+        let currentEditType = null;
+        let currentEditId = null;
+        let isLoggedIn = false;
+        let lastProjectId = 10; // 用于生成新项目ID
+        let currentVideoThumbnail = null; // 存储当前视频缩略图
+
+        // 随机项目数据生成器
+        const projectTemplates = {
+            titles: [
+                {
+                    titles: ["《综艺大热门》片头设计", "《新闻联播》新版片头", "《历史探索》纪录片开场"],
+                    descriptions: ["为热门综艺节目设计的活力片头", "新闻节目的庄重风格片头更新", "历史题材纪录片的复古风格开场"],
+                    tags: ["动态图形", "品牌标识", "节目风格", "色彩搭配"],
+                    details: "本项目为电视节目设计了完整的片头包装系统，包括动态LOGO、节目概念视觉化和转场动画。设计风格与节目定位高度契合，通过视觉元素传达节目的核心价值和风格特点。制作过程中使用了专业的影视后期软件，确保最终效果达到播出标准。"
+                },
+            ],
+            "in-show": [
+                {
+                    titles: ["《科技前沿》信息图表设计", "《体育赛事》比分牌包装", "《美食节目》食材介绍卡"],
+                    descriptions: ["科技节目的动态信息图表系统", "体育赛事的实时比分显示包装", "美食节目的食材信息展示卡片"],
+                    tags: ["信息可视化", "实时数据", "动态更新", "节目元素"],
+                    details: "为本节目设计了完整的信息包装系统，包括字幕条、信息图表和各类提示元素。设计注重信息的清晰传达和视觉的美观性，同时确保与节目整体风格的一致性。系统设计考虑了不同场景下的使用需求，保证了良好的适用性和扩展性。"
+                },
+            ],
+            trailers: [
+                {
+                    titles: ["《未来战争》电影预告片", "《爱情故事》电视剧预告", "《悬疑案件》纪录片预告"],
+                    descriptions: ["科幻电影的震撼预告片包装", "浪漫爱情剧的情感预告片剪辑", "真实案件纪录片的悬疑预告片"],
+                    tags: ["剪辑节奏", "悬念营造", "情感表达", "视觉冲击"],
+                    details: "为本影视作品设计的预告片包装旨在吸引观众注意力并传达作品的核心内容和风格。通过精心的剪辑节奏控制、视觉效果设计和标题动画，成功地展现了作品的亮点和情感基调。预告片长度根据播出平台的需求进行了优化，确保在有限时间内传达最多信息。"
+                },
+            ],
+            other: [
+                {
+                    titles: ["颁奖典礼开场视频", "企业宣传视频包装", "音乐节视觉元素设计"],
+                    descriptions: ["年度颁奖典礼的动态开场视频", "企业形象宣传视频的整体包装", "音乐节的视觉识别系统和动态元素"],
+                    tags: ["品牌形象", "活动包装", "视觉识别", "动态元素"],
+                    details: "为本活动设计了完整的视觉包装系统，包括开场视频、转场动画和各类信息展示元素。设计风格与活动主题高度契合，通过视觉元素传达活动的核心价值和氛围。制作过程中考虑了不同播放设备和场景的需求，确保了良好的兼容性和视觉效果。"
+                },
+            ]
+        };
+
+        // DOM元素
+        const dom = {
+            projectsContainer: document.getElementById('projects-container'),
+            loadMoreBtn: document.getElementById('load-more-btn'),
+            loadMoreContainer: document.getElementById('load-more-container'),
+            filterButtons: document.querySelectorAll('.project-filter'),
+            addProjectBtns: document.querySelectorAll('.add-project-btn'),
+            navbar: document.getElementById('navbar'),
+            backToTop: document.getElementById('back-to-top'),
+            loginBtn: document.getElementById('login-btn'),
+            mobileLoginBtn: document.getElementById('mobile-login-btn'),
+            loginModal: document.getElementById('login-modal'),
+            loginPassword: document.getElementById('login-password'),
+            loginError: document.getElementById('login-error'),
+            submitLogin: document.getElementById('submit-login'),
+            uploadModal: document.getElementById('upload-modal'),
+            fileUpload: document.getElementById('file-upload'),
+            filePreview: document.getElementById('file-preview'),
+            previewImage: document.getElementById('preview-image'),
+            previewVideo: document.getElementById('preview-video'),
+            videoThumbnail: document.getElementById('video-thumbnail'),
+            confirmUpload: document.getElementById('confirm-upload'),
+            uploadModalTitle: document.getElementById('upload-modal-title'),
+            projectEditForm: document.getElementById('project-edit-form'),
+            editProjectTitle: document.getElementById('edit-project-title'),
+            editProjectCategory: document.getElementById('edit-project-category'),
+            editProjectDescription: document.getElementById('edit-project-description'),
+            editProjectTags: document.getElementById('edit-project-tags'),
+            editProjectDetails: document.getElementById('edit-project-details'),
+            editProfileBtn: document.getElementById('edit-profile-btn'),
+            profileImage: document.getElementById('profile-image'),
+            menuToggle: document.getElementById('menu-toggle'),
+            mobileMenu: document.getElementById('mobile-menu'),
+            videoModal: document.getElementById('video-modal'),
+            projectVideo: document.getElementById('project-video'),
+            textEditModal: document.getElementById('text-edit-modal'),
+            editTextContent: document.getElementById('edit-text-content'),
+            editTextId: document.getElementById('edit-text-id'),
+            confirmTextEdit: document.getElementById('confirm-text-edit'),
+            modals: document.querySelectorAll('.fixed[class$="-modal"]'),
+            closeButtons: document.querySelectorAll('.close-modal'),
+            modalBackdrops: document.querySelectorAll('.modal-backdrop'),
+            editableTexts: document.querySelectorAll('.editable-text')
+        };
+
+        // 工具函数
+        const utils = {
+            // 生成随机数
+            random: (min, max) => Math.floor(Math.random() * (max - min + 1)) + min,
+            
+            // 从数组中随机选择元素
+            randomSelect: (arr) => arr[utils.random(0, arr.length - 1)],
+            
+            // 显示通知
+            showNotification: (message) => {
+                const notification = document.createElement('div');
+                notification.className = 'fixed top-8 right-8 bg-accent text-primary px-6 py-3 rounded-md shadow-lg transform transition-all translate-x-full opacity-0 z-50';
+                notification.textContent = message;
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.classList.remove('translate-x-full', 'opacity-0');
+                    notification.classList.add('translate-x-0', 'opacity-100');
+                }, 100);
+                
+                setTimeout(() => {
+                    notification.classList.remove('translate-x-0', 'opacity-100');
+                    notification.classList.add('translate-x-full', 'opacity-0');
+                    setTimeout(() => document.body.removeChild(notification), 300);
+                }, 3000);
+            },
+            
+            // 生成视频缩略图
+            generateVideoThumbnail: (videoElement, callback) => {
+                const canvas = dom.videoThumbnail;
+                const ctx = canvas.getContext('2d');
+                
+                // 设置canvas尺寸与视频一致
+                canvas.width = videoElement.videoWidth;
+                canvas.height = videoElement.videoHeight;
+                
+                // 确保视频已加载足够数据
+                videoElement.addEventListener('loadeddata', function onLoadedData() {
+                    // 绘制第一帧到canvas
+                    ctx.drawImage(videoElement, 0, 0, canvas.width, canvas.height);
+                    
+                    // 转换为图片URL
+                    const thumbnailUrl = canvas.toDataURL('image/jpeg');
+                    currentVideoThumbnail = thumbnailUrl;
+                    
+                    // 调用回调函数
+                    callback(thumbnailUrl);
+                    
+                    // 移除事件监听器
+                    videoElement.removeEventListener('loadeddata', onLoadedData);
+                });
+                
+                // 加载视频数据
+                videoElement.currentTime = 0.1; // 尝试定位到接近第一帧的位置
+            }
+        };
+
+        // 事件处理函数
+        const handlers = {
+            // 导航栏滚动效果
+            handleScroll: () => {
+                dom.navbar.classList.toggle('shadow-lg', window.scrollY > 50);
+                
+                // 返回顶部按钮显示/隐藏
+                if (window.scrollY > 300) {
+                    dom.backToTop.classList.remove('opacity-0', 'invisible');
+                    dom.backToTop.classList.add('opacity-100', 'visible');
+                } else {
+                    dom.backToTop.classList.add('opacity-0', 'invisible');
+                    dom.backToTop.classList.remove('opacity-100', 'visible');
+                }
+                
+                // 滚动动画
+                animations.animateOnScroll();
+            },
+            
+            // 移动端菜单切换
+            toggleMobileMenu: () => {
+                dom.mobileMenu.classList.toggle('hidden');
+                const icon = dom.menuToggle.querySelector('i');
+                icon.classList.toggle('fa-bars');
+                icon.classList.toggle('fa-times');
+            },
+            
+            // 平滑滚动
+            handleSmoothScroll: (e) => {
+                e.preventDefault();
+                const target = document.querySelector(e.currentTarget.getAttribute('href'));
+                
+                if (target) {
+                    // 关闭移动菜单
+                    if (!dom.mobileMenu.classList.contains('hidden')) {
+                        dom.mobileMenu.classList.add('hidden');
+                        const icon = dom.menuToggle.querySelector('i');
+                        icon.classList.add('fa-bars');
+                        icon.classList.remove('fa-times');
+                    }
+                    
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            },
+            
+            // 返回顶部
+            scrollToTop: () => {
+                window.scrollTo({top: 0, behavior: 'smooth'});
+            },
+            
+            // 关闭模态框
+            closeModal: (e) => {
+                const modalId = e.currentTarget.getAttribute('data-modal');
+                const modal = document.getElementById(modalId);
+                if (modal) {
+                    modal.classList.add('hidden');
+                    if (modalId === 'video-modal') {
+                        dom.projectVideo.pause();
+                        dom.projectVideo.src = '';
+                    }
+                    document.body.style.overflow = 'auto';
+                }
+            },
+            
+            // 打开视频模态框
+            openVideoModal: (videoSrc) => {
+                dom.projectVideo.src = videoSrc;
+                dom.videoModal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+                dom.projectVideo.play();
+            },
+            
+            // 切换项目详情展开/收起
+            toggleProjectDetails: (e) => {
+                e.preventDefault();
+                const card = e.currentTarget.closest('.project-card');
+                card.classList.toggle('details-expanded');
+                
+                // 更新按钮文本
+                const textElement = e.currentTarget.querySelector('.details-text');
+                const iconElement = e.currentTarget.querySelector('i.fa');
+                
+                if (card.classList.contains('details-expanded')) {
+                    textElement.textContent = '收起详情';
+                    iconElement.classList.remove('fa-arrow-right');
+                    iconElement.classList.add('fa-arrow-up');
+                } else {
+                    textElement.textContent = '查看详情';
+                    iconElement.classList.remove('fa-arrow-up');
+                    iconElement.classList.add('fa-arrow-right');
+                }
+            },
+            
+            // 加载更多项目
+            loadMoreProjects: () => {
+                currentPage++;
+                renderProjects();
+                
+                // 滚动到新加载的项目
+                setTimeout(() => {
+                    const newProject = document.querySelector(`.project-card:nth-child(${
+                        currentPage === 2 ? itemsPerPage + 1 : itemsPerPage + (currentPage - 2) * itemsPerLoad + 1
+                    })`);
+                    newProject?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 100);
+            },
+            
+            // 项目筛选
+            filterProjects: (e) => {
+                currentPage = 1;
+                const button = e.currentTarget;
+                
+                // 更新按钮样式
+                dom.filterButtons.forEach(btn => {
+                    btn.classList.toggle('bg-accent', btn === button);
+                    btn.classList.toggle('text-primary', btn === button);
+                    btn.classList.toggle('bg-dark-gray', btn !== button);
+                    btn.classList.toggle('text-white', btn !== button);
+                    btn.classList.toggle('hover:bg-accent/20', btn !== button);
+                });
+                
+                currentFilter = button.getAttribute('data-filter');
+                renderProjects();
+            },
+            
+            // 删除项目
+            deleteProject: (e) => {
+                e.stopPropagation();
+                const projectId = parseInt(e.currentTarget.getAttribute('data-id'));
+                
+                if (confirm('确定要删除这个项目吗？此操作不可撤销。')) {
+                    // 从项目列表中移除
+                    projects = projects.filter(project => project.id !== projectId);
+                    renderProjects();
+                    utils.showNotification('项目已删除');
+                }
+            },
+            
+            // 打开登录模态框
+            openLoginModal: () => {
+                dom.loginPassword.value = '';
+                dom.loginError.classList.add('hidden');
+                dom.loginModal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+                dom.loginPassword.focus();
+            },
+            
+            // 登录验证
+            submitLogin: () => {
+                const correctPassword = '730611gj';
+                if (dom.loginPassword.value.trim() === correctPassword) {
+                    isLoggedIn = true;
+                    handlers.closeModal({currentTarget: {getAttribute: () => 'login-modal'}});
+                    utils.showNotification('登录成功！');
+                    handlers.updateEditUI(true);
+                    
+                    // 更新登录按钮为退出按钮
+                    dom.loginBtn.textContent = '退出';
+                    dom.loginBtn.onclick = handlers.logout;
+                    dom.mobileLoginBtn.textContent = '退出';
+                    dom.mobileLoginBtn.onclick = () => {
+                        dom.mobileMenu.classList.add('hidden');
+                        handlers.logout();
+                    };
+                } else {
+                    dom.loginError.classList.remove('hidden');
+                    dom.loginPassword.classList.add('border-red-500');
+                    setTimeout(() => {
+                        dom.loginError.classList.add('hidden');
+                        dom.loginPassword.classList.remove('border-red-500');
+                    }, 3000);
+                }
+            },
+            
+            // 退出登录
+            logout: () => {
+                isLoggedIn = false;
+                utils.showNotification('已退出登录');
+                handlers.updateEditUI(false);
+                
+                // 恢复登录按钮
+                dom.loginBtn.textContent = '登录';
+                dom.loginBtn.onclick = handlers.openLoginModal;
+                dom.mobileLoginBtn.textContent = '登录';
+                dom.mobileLoginBtn.onclick = () => {
+                    dom.mobileMenu.classList.add('hidden');
+                    handlers.openLoginModal();
+                };
+            },
+            
+            // 打开上传模态框
+            openUploadModal: (type, id = null) => {
+                currentEditType = type;
+                currentEditId = id;
+                currentVideoThumbnail = null;
+                
+                // 重置上传区域
+                dom.fileUpload.value = '';
+                dom.filePreview.classList.add('hidden');
+                dom.previewImage.classList.add('hidden');
+                dom.previewVideo.classList.add('hidden');
+                dom.previewImage.src = '';
+                dom.previewVideo.src = '';
+                
+                // 设置标题和表单
+                if (type === 'profile') {
+                    dom.uploadModalTitle.textContent = '更换头像';
+                    dom.projectEditForm.classList.add('hidden');
+                } else if (type === 'project' && id) {
+                    dom.uploadModalTitle.textContent = '编辑项目';
+                    dom.projectEditForm.classList.remove('hidden');
+                    
+                    // 填充项目信息
+                    const project = projects.find(p => p.id === id);
+                    if (project) {
+                        dom.editProjectTitle.value = project.title;
+                        dom.editProjectCategory.value = project.category;
+                        dom.editProjectDescription.value = project.description;
+                        dom.editProjectTags.value = project.tags.join(', ');
+                        dom.editProjectDetails.value = project.details || '';
+                    }
+                } else if (type === 'new-project') {
+                    dom.uploadModalTitle.textContent = '添加新项目';
+                    dom.projectEditForm.classList.remove('hidden');
+                    
+                    // 设置默认分类
+                    if (id) {
+                        dom.editProjectCategory.value = id;
+                    }
+                    
+                    // 清空表单
+                    dom.editProjectTitle.value = '';
+                    dom.editProjectDescription.value = '';
+                    dom.editProjectTags.value = '';
+                    dom.editProjectDetails.value = '';
+                }
+                
+                dom.uploadModal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            },
+            
+            // 文件预览
+            handleFilePreview: (e) => {
+                if (e.target.files?.[0]) {
+                    const file = e.target.files[0];
+                    const reader = new FileReader();
+                    
+                    dom.filePreview.classList.remove('hidden');
+                    
+                    if (file.type.startsWith('image/')) {
+                        // 图片预览
+                        dom.previewImage.classList.remove('hidden');
+                        dom.previewVideo.classList.add('hidden');
+                        currentVideoThumbnail = null;
+                        
+                        reader.onload = e => {
+                            dom.previewImage.src = e.target.result;
+                        };
+                        reader.readAsDataURL(file);
+                    } else if (file.type.startsWith('video/')) {
+                        // 视频预览并生成缩略图
+                        dom.previewVideo.classList.remove('hidden');
+                        dom.previewImage.classList.add('hidden');
+                        
+                        reader.onload = e => {
+                            dom.previewVideo.src = e.target.result;
+                            
+                            // 生成视频缩略图
+                            utils.generateVideoThumbnail(dom.previewVideo, (thumbnailUrl) => {
+                                // 可以在这里显示缩略图预览
+                            });
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                }
+            },
+            
+            // 确认上传
+            confirmUpload: () => {
+                if (currentEditType === 'profile' && dom.fileUpload.files.length > 0) {
+                    // 更新头像
+                    const reader = new FileReader();
+                    reader.onload = e => {
+                        dom.profileImage.src = e.target.result;
+                        handlers.closeModal({currentTarget: {getAttribute: () => 'upload-modal'}});
+                        utils.showNotification('头像更新成功！');
+                    };
+                    reader.readAsDataURL(dom.fileUpload.files[0]);
+                } else if ((currentEditType === 'project' && currentEditId) || currentEditType === 'new-project') {
+                    // 处理项目更新或新增
+                    const isNew = currentEditType === 'new-project';
+                    let project;
+                    
+                    if (isNew) {
+                        // 创建新项目
+                        lastProjectId++;
+                        project = {
+                            id: lastProjectId,
+                            type: dom.fileUpload.files.length > 0 ? 
+                                (dom.fileUpload.files[0].type.startsWith('image/') ? 'image' : 'video') : 
+                                'image',
+                            title: dom.editProjectTitle.value.trim() || '新项目',
+                            description: dom.editProjectDescription.value.trim() || '项目描述',
+                            tags: dom.editProjectTags.value.trim() 
+                                ? dom.editProjectTags.value.trim().split(',').map(tag => tag.trim()) 
+                                : ['新标签'],
+                            category: dom.editProjectCategory.value,
+                            imageId: utils.random(100, 200), // 随机图片ID
+                            details: dom.editProjectDetails.value.trim() || '项目详细说明'
+                        };
+                        
+                        // 如果是视频项目，添加视频URL和缩略图
+                        if (project.type === 'video') {
+                            project.videoUrl = dom.fileUpload.files.length > 0 ? 
+                                URL.createObjectURL(dom.fileUpload.files[0]) :
+                                `https://storage.googleapis.com/web-dev-assets/video-and-source-tags/${
+                                    utils.random(0, 1) ? 'chrome' : 'flower'
+                                }.mp4`;
+                            
+                            // 使用生成的缩略图或默认图片
+                            project.thumbnailUrl = currentVideoThumbnail || 
+                                `https://picsum.photos/id/${utils.random(100, 200)}/800/450`;
+                        }
+                        
+                        projects.push(project);
+                    } else {
+                        // 更新现有项目
+                        const index = projects.findIndex(p => p.id === currentEditId);
+                        if (index !== -1) {
+                            project = projects[index];
+                            // 更新文本信息
+                            project.title = dom.editProjectTitle.value.trim();
+                            project.category = dom.editProjectCategory.value;
+                            project.description = dom.editProjectDescription.value.trim();
+                            project.tags = dom.editProjectTags.value.trim()
+                                ? dom.editProjectTags.value.trim().split(',').map(tag => tag.trim())
+                                : [];
+                            project.details = dom.editProjectDetails.value.trim();
+                            
+                            // 更新文件类型和内容
+                            if (dom.fileUpload.files.length > 0) {
+                                const fileType = dom.fileUpload.files[0].type.startsWith('image/') ? 'image' : 'video';
+                                project.type = fileType;
+                                
+                                if (fileType === 'image') {
+                                    const reader = new FileReader();
+                                    reader.onload = e => {
+                                        project.imageUrl = e.target.result;
+                                        renderProjects();
+                                    };
+                                    reader.readAsDataURL(dom.fileUpload.files[0]);
+                                } else {
+                                    // 视频文件处理
+                                    const reader = new FileReader();
+                                    reader.onload = e => {
+                                        project.videoUrl = e.target.result;
+                                        // 使用已生成的缩略图
+                                        if (currentVideoThumbnail) {
+                                            project.thumbnailUrl = currentVideoThumbnail;
+                                        }
+                                        renderProjects();
+                                    };
+                                    reader.readAsDataURL(dom.fileUpload.files[0]);
+                                }
+                            }
+                        }
+                    }
+                    
+                    // 如果没有需要异步处理的文件，直接刷新
+                    if (!dom.fileUpload.files.length || project.type === 'image') {
+                        renderProjects();
+                    }
+                    
+                    handlers.closeModal({currentTarget: {getAttribute: () => 'upload-modal'}});
+                    utils.showNotification(isNew ? '项目添加成功！' : '项目更新成功！');
+                } else {
+                    utils.showNotification('请选择要上传的文件！');
+                }
+            },
+            
+            // 更新编辑功能UI
+            updateEditUI: (show) => {
+                // 头像编辑按钮
+                dom.editProfileBtn.classList.toggle('hidden', !show);
+                
+                // 添加项目按钮
+                dom.addProjectBtns.forEach(btn => {
+                    btn.classList.toggle('hidden', !show);
+                });
+                
+                // 文字编辑功能
+                dom.editableTexts.forEach(el => {
+                    el.style.cursor = show ? 'pointer' : 'default';
+                    if (show) {
+                        el.addEventListener('click', handlers.handleTextEdit);
+                    } else {
+                        el.removeEventListener('click', handlers.handleTextEdit);
+                    }
+                });
+                
+                // 重新渲染项目
+                renderProjects();
+            },
+            
+            // 文本编辑处理
+            handleTextEdit: (e) => {
+                if (!isLoggedIn) return;
+                
+                const textId = e.currentTarget.getAttribute('data-id');
+                dom.editTextId.value = textId;
+                dom.editTextContent.value = e.currentTarget.textContent;
+                dom.textEditModal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            },
+            
+            // 保存文本编辑
+            confirmTextEdit: () => {
+                const textId = dom.editTextId.value;
+                const newContent = dom.editTextContent.value.trim();
+                
+                if (textId && newContent) {
+                    const element = document.querySelector(`.editable-text[data-id="${textId}"]`);
+                    if (element) {
+                        element.textContent = newContent;
+                        handlers.closeModal({currentTarget: {getAttribute: () => 'text-edit-modal'}});
+                        utils.showNotification('文本更新成功！');
+                    }
+                }
+            },
+            
+            // 添加随机项目
+            addRandomProject: (e) => {
+                const category = e.currentTarget.getAttribute('data-category');
+                if (category === 'all') {
+                    // 随机选择一个分类
+                    const categories = ['titles', 'in-show', 'trailers', 'other'];
+                    handlers.addRandomProject({
+                        currentTarget: {getAttribute: () => utils.randomSelect(categories)}
+                    });
+                    return;
+                }
+                
+                // 获取该分类的模板
+                const templates = projectTemplates[category];
+                if (!templates || templates.length === 0) return;
+                
+                const template = utils.randomSelect(templates);
+                
+                // 创建新项目
+                lastProjectId++;
+                const isVideo = utils.random(0, 1) > 0; // 50% 概率图片或视频
+                const newProject = {
+                    id: lastProjectId,
+                    type: isVideo ? 'video' : 'image',
+                    title: utils.randomSelect(template.titles),
+                    description: utils.randomSelect(template.descriptions),
+                    tags: [
+                        utils.randomSelect(template.tags),
+                        utils.randomSelect(template.tags)
+                    ].filter((v, i, a) => a.indexOf(v) === i), // 去重
+                    category: category,
+                    imageId: utils.random(100, 200), // 随机图片ID
+                    details: template.details
+                };
+                
+                // 如果是视频项目，添加视频URL和缩略图
+                if (isVideo) {
+                    newProject.videoUrl = `https://storage.googleapis.com/web-dev-assets/video-and-source-tags/${
+                        utils.random(0, 1) ? 'chrome' : 'flower'
+                    }.mp4`;
+                    newProject.thumbnailUrl = `https://picsum.photos/id/${utils.random(100, 200)}/800/450`;
+                }
+                
+                projects.push(newProject);
+                renderProjects();
+                utils.showNotification('已添加随机项目！');
+            }
+        };
+
+        // 动画效果
+        const animations = {
+            // 滚动时显示元素动画
+            animateOnScroll: () => {
+                document.querySelectorAll('.section-fade').forEach(section => {
+                    const rect = section.getBoundingClientRect();
+                    if (rect.top < window.innerHeight * 0.75) {
+                        section.classList.add('section-visible');
+                    }
+                });
+            }
+        };
+
+        // 渲染项目
+        function renderProjects() {
+            dom.projectsContainer.innerHTML = '';
+            
+            // 筛选项目
+            let projectsToShow = currentFilter === 'all' 
+                ? projects.slice(
+                    (currentPage - 1) * itemsPerPage, 
+                    (currentPage === 1 ? itemsPerPage : itemsPerPage + (currentPage - 1) * itemsPerLoad)
+                  )
+                : projects.filter(project => project.category === currentFilter);
+            
+            // 渲染项目卡片
+            projectsToShow.forEach(project => {
+                // 确定媒体内容和封面
+                let mediaContent = '';
+                if (project.type === 'image') {
+                    const imageSrc = project.imageUrl || `https://picsum.photos/id/${project.imageId}/800/450`;
+                    mediaContent = `<img src="${imageSrc}" alt="${project.title}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">`;
+                } else {
+                    // 视频项目使用缩略图作为封面
+                    const thumbnailSrc = project.thumbnailUrl || 
+                        `https://picsum.photos/id/${project.imageId || utils.random(100, 200)}/800/450`;
+                    mediaContent = `
+                        <img src="${thumbnailSrc}" alt="${project.title}封面" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    `;
+                }
+                
+                // 编辑和删除按钮
+                const editButtonsHtml = isLoggedIn ? `
+                    <div class="absolute top-4 right-4 flex gap-2 z-20">
+                        <button class="edit-project-btn w-10 h-10 rounded-full bg-accent text-primary flex items-center justify-center shadow-lg hover:bg-white transition-all" data-id="${project.id}">
+                            <i class="fa fa-pencil"></i>
+                        </button>
+                        <button class="delete-project-btn w-10 h-10 rounded-full bg-red-500 text-white flex items-center justify-center shadow-lg hover:bg-red-600 transition-all" data-id="${project.id}">
+                            <i class="fa fa-trash"></i>
+                        </button>
+                    </div>
+                ` : '';
+                
+                // 视频播放URL
+                const videoUrl = project.videoUrl || `https://storage.googleapis.com/web-dev-assets/video-and-source-tags/${
+                    utils.random(0, 1) ? 'chrome' : 'flower'
+                }.mp4`;
+                
+                // 创建卡片
+                const card = document.createElement('div');
+                card.className = `project-card project-card-hover bg-dark-gray p-1 rounded-xl overflow-hidden group hover:shadow-xl hover:shadow-accent/10`;
+                card.setAttribute('data-category', project.category);
+                card.setAttribute('data-id', project.id);
+                card.innerHTML = `
+                    <div class="relative overflow-hidden aspect-video bg-dark/50">
+                        ${editButtonsHtml}
+                        ${mediaContent}
+                        <div class="absolute inset-0 flex items-center justify-center bg-primary/40 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <button class="video-play-btn w-16 h-16 rounded-full bg-accent flex items-center justify-center text-primary text-2xl transform transition-transform group-hover:scale-110" data-video="${videoUrl}">
+                                <i class="fa fa-play"></i>
+                            </button>
+                        </div>
+                        <div class="absolute top-4 left-4 bg-accent text-primary text-sm font-medium px-3 py-1 rounded-full">
+                            ${getCategoryName(project.category)}
+                        </div>
+                        ${project.type === 'video' ? `
+                            <div class="absolute top-4 right-20 bg-primary/70 text-white text-xs font-medium px-2 py-1 rounded">
+                                <i class="fa fa-film mr-1"></i> 视频
+                            </div>
+                        ` : ''}
+                    </div>
+                    <div class="p-6 bg-dark-gray">
+                        <h3 class="text-xl font-semibold mb-2">${project.title}</h3>
+                        <p class="text-gray-400 mb-4">${project.description}</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            ${project.tags.map(tag => `<span class="bg-light-gray px-3 py-1 rounded-full text-xs">${tag}</span>`).join('')}
+                        </div>
+                        <a href="#" class="toggle-details text-accent inline-flex items-center group-hover:translate-x-1 transition-transform" data-id="${project.id}">
+                            <span class="details-text">查看详情</span> <i class="fa fa-arrow-right ml-2"></i>
+                        </a>
+                        
+                        <!-- 详情展开区域 -->
+                        <div class="details-content pt-6 border-t border-light-gray mt-4">
+                            <h4 class="font-semibold mb-3 text-accent">项目详情</h4>
+                            <p class="text-gray-300 mb-4">${project.details || '暂无详细信息'}</p>
+                            
+                            ${project.type === 'video' ? `
+                                <div class="mt-4">
+                                    <button class="inline-flex items-center gap-2 px-4 py-2 bg-light-gray hover:bg-accent hover:text-primary rounded-md transition-colors" data-video="${videoUrl}">
+                                        <i class="fa fa-play-circle"></i> 播放完整视频
+                                    </button>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+                
+                dom.projectsContainer.appendChild(card);
+                
+                // 视频播放按钮事件
+                card.querySelectorAll('[data-video]').forEach(btn => {
+                    btn.addEventListener('click', e => {
+                        e.stopPropagation();
+                        handlers.openVideoModal(e.currentTarget.getAttribute('data-video'));
+                    });
+                });
+                
+                // 展开/收起详情事件
+                card.querySelector('.toggle-details').addEventListener('click', handlers.toggleProjectDetails);
+                
+                // 编辑按钮事件
+                if (isLoggedIn) {
+                    card.querySelector('.edit-project-btn').addEventListener('click', e => {
+                        e.stopPropagation();
+                        handlers.openUploadModal('project', parseInt(e.currentTarget.getAttribute('data-id')));
+                    });
+                    
+                    // 删除按钮事件
+                    card.querySelector('.delete-project-btn').addEventListener('click', handlers.deleteProject);
+                }
+            });
+            
+            // 控制加载更多按钮显示
+            dom.loadMoreContainer.classList.toggle('hidden', 
+                currentFilter !== 'all' || 
+                (currentPage === 1 ? itemsPerPage : itemsPerPage + (currentPage - 1) * itemsPerLoad) >= projects.length
+            );
+        }
+        
+        // 获取分类名称
+        function getCategoryName(category) {
+            const names = {
+                'titles': '片头尾包装',
+                'in-show': '剧中包装',
+                'trailers': '预告片包装',
+                'other': '其他作品'
+            };
+            return names[category] || category;
+            return names[category] || category;
+        }
+        
+        // 初始化事件监听
+        function initEventListeners() {
+            // 滚动事件
+            window.addEventListener('scroll', handlers.handleScroll);
+            
+            // 移动端菜单
+            dom.menuToggle.addEventListener('click', handlers.toggleMobileMenu);
+            
+            // 平滑滚动
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', handlers.handleSmoothScroll);
+            });
+            
+            // 返回顶部
+            dom.backToTop.addEventListener('click', handlers.scrollToTop);
+            
+            // 关闭模态框按钮
+            dom.closeButtons.forEach(btn => {
+                btn.addEventListener('click', handlers.closeModal);
+            });
+            
+            // 模态框背景点击关闭
+            dom.modalBackdrops.forEach(backdrop => {
+                backdrop.addEventListener('click', function() {
+                    const modal = this.closest('.fixed[class$="-modal"]');
+                    if (modal) {
+                        const modalId = modal.id;
+                        handlers.closeModal({currentTarget: {getAttribute: () => modalId}});
+                    }
+                });
+            });
+            
+            // ESC键关闭模态框
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape') {
+                    dom.modals.forEach(modal => {
+                        if (!modal.classList.contains('hidden')) {
+                            handlers.closeModal({currentTarget: {getAttribute: () => modal.id}});
+                        }
+                    });
+                }
+            });
+            
+            // 加载更多
+            dom.loadMoreBtn.addEventListener('click', handlers.loadMoreProjects);
+            
+            // 项目筛选
+            dom.filterButtons.forEach(button => {
+                button.addEventListener('click', handlers.filterProjects);
+            });
+            
+            // 添加项目按钮
+            dom.addProjectBtns.forEach(btn => {
+                btn.addEventListener('click', handlers.addRandomProject);
+            });
+            
+            // 登录按钮
+            dom.loginBtn.addEventListener('click', handlers.openLoginModal);
+            dom.mobileLoginBtn.addEventListener('click', () => {
+                dom.mobileMenu.classList.add('hidden');
+                handlers.openLoginModal();
+            });
+            
+            // 提交登录
+            dom.submitLogin.addEventListener('click', handlers.submitLogin);
+            
+            // 头像编辑
+            dom.editProfileBtn.addEventListener('click', () => handlers.openUploadModal('profile'));
+            
+            // 文件上传预览
+            dom.fileUpload.addEventListener('change', handlers.handleFilePreview);
+            
+            // 确认上传
+            dom.confirmUpload.addEventListener('click', handlers.confirmUpload);
+            
+            // 确认文本编辑
+            dom.confirmTextEdit.addEventListener('click', handlers.confirmTextEdit);
+        }
+        
+        // 初始化
+        function init() {
+            initEventListeners();
+            renderProjects();
+            animations.animateOnScroll();
+        }
+        
+        // 页面加载完成后初始化
+        window.addEventListener('load', init);
+    </script>
+
+
+    </body></html>
